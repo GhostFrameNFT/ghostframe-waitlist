@@ -376,8 +376,8 @@
         </div>
 
         <div class="field">
-          <label for="contact">WALLET ADDRESS OR EMAIL</label>
-          <input id="contact" type="text" placeholder="0x... or email@domain.com" autocomplete="off" />
+          <label for="wallet">WALLET ADDRESS</label>
+          <input id="wallet" type="text" placeholder="0x..." autocomplete="off" />
         </div>
 
         <div class="follow-line">
@@ -463,11 +463,8 @@
       return cleaned ? "@" + cleaned : "";
     }
 
-    function isValidContact(val) {
-      const v = val.trim();
-      const isWallet = /^0x[a-fA-F0-9]{40}$/.test(v);
-      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      return isWallet || isEmail;
+    function isValidWallet(addr) {
+      return /^0x[a-fA-F0-9]{40}$/.test(addr.trim());
     }
 
     form.addEventListener("submit", async (e) => {
@@ -475,7 +472,7 @@
       statusEl.className = "status";
 
       const handle = normalizeHandle(document.getElementById("xHandle").value);
-      const contact = document.getElementById("contact").value.trim();
+      const wallet = document.getElementById("wallet").value.trim();
       const followed = document.getElementById("followed").checked;
 
       if (!/^[A-Za-z0-9_]{1,15}$/.test(handle.slice(1))) {
@@ -485,21 +482,19 @@
         return;
       }
 
-      if (!isValidContact(contact)) {
+      if (!isValidWallet(wallet)) {
         statusEl.className = "status err";
-        statusLeft.textContent = "ERR: INVALID INPUT";
-        statusRight.textContent = "0x... OR EMAIL";
+        statusLeft.textContent = "ERR: INVALID WALLET";
+        statusRight.textContent = "0x + 40 HEX";
         return;
       }
 
       submitBtn.disabled = true;
       submitBtn.textContent = "TRANSMITTING...";
 
-      const isWallet = /^0x[a-fA-F0-9]{40}$/.test(contact);
       const payload = {
         xUsername: handle,
-        wallet: isWallet ? contact : "",
-        email: !isWallet ? contact : "",
+        wallet,
         followed
       };
 
