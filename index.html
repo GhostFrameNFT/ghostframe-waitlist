@@ -338,6 +338,17 @@
       line-height: 2;
     }
 
+    .foot-handle {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .foot-handle:hover,
+    .foot-handle:focus-visible {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+
     .foot-sub {
       font-size: 10px;
       color: #4f5e64;
@@ -427,7 +438,12 @@
     </section>
 
     <footer>
-      <div>@ghostframenft</div>
+      <a
+        class="foot-handle"
+        href="https://x.com/ghostframenft"
+        target="_blank"
+        rel="noopener noreferrer"
+      >@ghostframenft</a>
       <div class="foot-sub">COMING SOON · OPENSEA</div>
     </footer>
   </div>
