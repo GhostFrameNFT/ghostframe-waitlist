@@ -245,6 +245,13 @@
       border-radius: 12px;
       padding: 18px;
       margin-bottom: 18px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .frame-card:hover {
+      border-color: rgba(53, 184, 200, 0.4);
+      box-shadow: 0 0 24px rgba(53, 184, 200, 0.08);
     }
 
     .frame-top {
@@ -257,7 +264,14 @@
     }
 
     .rec { color: var(--teal); }
-    .rec::after { content: " •"; }
+    .rec::after {
+      content: " •";
+      animation: recBlink 1.1s steps(1) infinite;
+    }
+
+    @keyframes recBlink {
+      50% { opacity: 0.15; }
+    }
 
     .art-box {
       height: 150px;
@@ -268,6 +282,7 @@
       position: relative;
     }
 
+    /* Frame 001: Blinking Ghost Eyes */
     .eyes {
       width: 96px;
       height: 96px;
@@ -285,8 +300,20 @@
       height: 12px;
       background: #48c9d8;
       box-shadow: 0 0 14px rgba(72, 201, 216, 0.45);
+      animation: eyePulse 3.2s ease-in-out infinite, eyeBlink 5.5s infinite;
     }
 
+    @keyframes eyePulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(72, 201, 216, 0.4); }
+      50% { box-shadow: 0 0 22px rgba(72, 201, 216, 0.85); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.12); }
+    }
+
+    /* Frame 002: Animated Static Bars */
     .static-bars {
       width: 148px;
       height: 96px;
@@ -303,12 +330,23 @@
       display: block;
       height: 3px;
       background: linear-gradient(90deg, rgba(72, 201, 216, 0.55), rgba(220, 231, 234, 0.15));
+      animation: staticShift 1.4s ease-in-out infinite alternate;
     }
 
+    .static-bars i:nth-child(2) { animation-delay: 0.25s; opacity: 0.7; }
+    .static-bars i:nth-child(3) { animation-delay: 0.5s; opacity: 0.5; }
+
+    @keyframes staticShift {
+      0% { transform: translateX(-6px) scaleX(0.85); }
+      100% { transform: translateX(6px) scaleX(1.05); }
+    }
+
+    /* Frame 003: Rotating Radar Ring */
     .ring-00 {
+      position: relative;
       width: 112px;
       height: 112px;
-      border: 1px dashed rgba(53, 184, 200, 0.35);
+      border: none;
       border-radius: 999px;
       display: flex;
       align-items: center;
@@ -319,6 +357,19 @@
       text-shadow: 0 0 14px rgba(72, 201, 216, 0.35);
     }
 
+    .ring-00::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px dashed rgba(53, 184, 200, 0.45);
+      border-radius: 999px;
+      animation: spinSlow 14s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
     .frame-caption {
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       padding-top: 14px;
@@ -326,6 +377,31 @@
       font-size: 11px;
       letter-spacing: 0.22em;
       color: var(--muted);
+    }
+
+    /* Locked Toast */
+    .signal-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: #0b1114;
+      border: 1px solid rgba(53, 184, 200, 0.5);
+      color: var(--teal);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 30;
+      white-space: nowrap;
+    }
+
+    .signal-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* Footer */
@@ -519,6 +595,26 @@
         submitBtn.disabled = false;
         submitBtn.textContent = "JOIN WAITLIST";
       }
+    });
+
+    // Signal Archive interactive toast
+    const toast = document.createElement("div");
+    toast.className = "signal-toast";
+    document.body.appendChild(toast);
+
+    let toastTimer;
+    document.querySelectorAll(".frame-card").forEach((card, i) => {
+      card.addEventListener("click", () => {
+        const msgs = [
+          "FRAME 001 // CLASSIFIED — WAITLIST ONLY",
+          "FRAME 002 // SIGNAL NOISE — DECRYPTS SOON",
+          "FRAME 003 // UNMAPPED — MINT REVEAL"
+        ];
+        toast.textContent = msgs[i] || "SIGNAL LOCKED";
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      });
     });
   </script>
 </body>
