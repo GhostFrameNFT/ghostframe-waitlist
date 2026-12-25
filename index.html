@@ -404,6 +404,199 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Animated CRT System Popup */
+    .gf-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 7, 0.86);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 50;
+    }
+
+    .gf-modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .gf-modal {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(180deg, #0e161b 0%, #06090b 100%);
+      border: 1px solid rgba(53, 184, 200, 0.55);
+      border-radius: 14px;
+      padding: 26px 20px 22px;
+      box-shadow: 0 0 46px rgba(53, 184, 200, 0.2), 0 24px 64px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      transform: translateY(16px) scale(0.95);
+      transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .gf-modal-overlay.show .gf-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Moving CRT beam inside popup */
+    .gf-modal::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 28px;
+      top: -32px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(53, 184, 200, 0.14),
+        transparent
+      );
+      pointer-events: none;
+      animation: modalScan 3.4s linear infinite;
+    }
+
+    @keyframes modalScan {
+      0% { top: -32px; }
+      100% { top: 110%; }
+    }
+
+    .gf-modal.is-dup {
+      border-color: rgba(255, 107, 107, 0.55);
+      box-shadow: 0 0 42px rgba(255, 107, 107, 0.18), 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+
+    .gf-modal.is-dup::before {
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(255, 107, 107, 0.14),
+        transparent
+      );
+    }
+
+    .gf-radar {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      border: 1px dashed rgba(53, 184, 200, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--teal);
+      background: radial-gradient(circle, rgba(53, 184, 200, 0.16), transparent 72%);
+      animation: radarPulse 1.8s ease-in-out infinite;
+    }
+
+    .gf-modal.is-dup .gf-radar {
+      border-color: rgba(255, 107, 107, 0.65);
+      color: var(--err);
+      background: radial-gradient(circle, rgba(255, 107, 107, 0.16), transparent 72%);
+    }
+
+    @keyframes radarPulse {
+      0%, 100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(53, 184, 200, 0.35); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(53, 184, 200, 0); }
+    }
+
+    .gf-modal-badge {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .gf-modal.is-dup .gf-modal-badge {
+      color: var(--err);
+    }
+
+    .gf-modal h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: #eef6f8;
+    }
+
+    .gf-modal p {
+      margin: 0 0 16px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .gf-modal-meta {
+      background: #05080a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 18px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .gf-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .gf-btn-primary,
+    .gf-btn-share,
+    .gf-btn-ghost {
+      width: 100%;
+      padding: 12px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gf-btn-primary {
+      background: linear-gradient(180deg, #43cad9 0%, #1c7c8a 100%);
+      color: #061418;
+      border: 1px solid rgba(110, 232, 246, 0.45);
+    }
+
+    .gf-btn-share {
+      background: rgba(53, 184, 200, 0.12);
+      color: #9beaf4;
+      border: 1px solid rgba(53, 184, 200, 0.45);
+    }
+
+    .gf-btn-share:hover {
+      background: rgba(53, 184, 200, 0.22);
+    }
+
+    .gf-btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .gf-btn-ghost:hover {
+      color: var(--ink);
+      border-color: rgba(220, 231, 234, 0.28);
+    }
+
     /* Footer */
     footer {
       margin-top: 34px;
@@ -524,6 +717,32 @@
     </footer>
   </div>
 
+  <div class="gf-modal-overlay" id="gfModalOverlay" aria-hidden="true">
+    <div class="gf-modal" id="gfModal" role="dialog" aria-modal="true">
+      <div class="gf-radar" id="gfRadar">00</div>
+      <div class="gf-modal-badge" id="gfModalBadge">[ CH-00 // CONFIRMED ]</div>
+      <h2 id="gfModalTitle">SIGNAL RECEIVED</h2>
+      <p id="gfModalText">Your frequency is locked on GhostFrame Waitlist.</p>
+      <div class="gf-modal-meta" id="gfModalMeta">@user · 0x...</div>
+      <div class="gf-modal-actions">
+        <a
+          class="gf-btn-primary"
+          href="https://x.com/ghostframenft"
+          target="_blank"
+          rel="noopener noreferrer"
+        >FOLLOW ON X</a>
+        <a
+          class="gf-btn-share"
+          id="gfShareBtn"
+          href="https://x.com/intent/tweet"
+          target="_blank"
+          rel="noopener noreferrer"
+        >SHARE ON X</a>
+      </div>
+      <button type="button" class="gf-btn-ghost" id="gfModalClose">CLOSE TERMINAL</button>
+    </div>
+  </div>
+
   <script>
     const SCRIPT_URL =
       "https://script.google.com/macros/s/AKfycbyVS4MSDsx3odw89zGYXPBuRMP9e4kBfALOYrSoexWu2pcTaRpGzUuyPOjx5iDgeTTg/exec";
@@ -534,6 +753,16 @@
     const statusLeft = document.getElementById("statusLeft");
     const statusRight = document.getElementById("statusRight");
 
+    const modalOverlay = document.getElementById("gfModalOverlay");
+    const modalBox = document.getElementById("gfModal");
+    const modalRadar = document.getElementById("gfRadar");
+    const modalBadge = document.getElementById("gfModalBadge");
+    const modalTitle = document.getElementById("gfModalTitle");
+    const modalText = document.getElementById("gfModalText");
+    const modalMeta = document.getElementById("gfModalMeta");
+    const modalShare = document.getElementById("gfShareBtn");
+    const modalClose = document.getElementById("gfModalClose");
+
     function normalizeHandle(raw) {
       const cleaned = raw.trim().replace(/^@+/, "");
       return cleaned ? "@" + cleaned : "";
@@ -542,6 +771,57 @@
     function isValidWallet(addr) {
       return /^0x[a-fA-F0-9]{40}$/.test(addr.trim());
     }
+
+    function shortWallet(addr) {
+      if (!addr || addr.length < 12) return addr;
+      return addr.slice(0, 6) + "..." + addr.slice(-4);
+    }
+
+    function buildShareUrl(handle) {
+      const text =
+        `Signal locked on GhostFrame Channel 00 as ${handle}. ` +
+        `Dithered ghosts caught between broadcasts — join the waitlist:`;
+      const url = window.location.origin + window.location.pathname;
+      return (
+        "https://x.com/intent/tweet?text=" +
+        encodeURIComponent(text) +
+        "&url=" +
+        encodeURIComponent(url)
+      );
+    }
+
+    function openSignalModal({ duplicate, handle, wallet }) {
+      modalBox.classList.toggle("is-dup", Boolean(duplicate));
+      modalShare.href = buildShareUrl(handle);
+
+      if (duplicate) {
+        modalRadar.textContent = "ERR";
+        modalBadge.textContent = "[ CH-00 // DUPLICATE ]";
+        modalTitle.textContent = "ALREADY JOINED";
+        modalText.textContent =
+          "This X handle or wallet is already logged in the Signal Archive.";
+      } else {
+        modalRadar.textContent = "LOCK";
+        modalBadge.textContent = "[ CH-00 // CONFIRMED ]";
+        modalTitle.textContent = "SIGNAL RECEIVED";
+        modalText.textContent =
+          "Your frequency is locked for GhostFrame. Follow @ghostframenft and broadcast the signal.";
+      }
+
+      modalMeta.textContent = `${handle}  ·  ${shortWallet(wallet)}`;
+      modalOverlay.classList.add("show");
+      modalOverlay.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSignalModal() {
+      modalOverlay.classList.remove("show");
+      modalOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    modalClose.addEventListener("click", closeSignalModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeSignalModal();
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -575,17 +855,27 @@
       };
 
       try {
-        await fetch(SCRIPT_URL, {
+        const res = await fetch(SCRIPT_URL, {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
+
+        const result = await res.json();
+
+        if (result.status === "duplicate") {
+          statusEl.className = "status err";
+          statusLeft.textContent = "ALREADY JOINED";
+          statusRight.textContent = "DUPLICATE ENTRY";
+          openSignalModal({ duplicate: true, handle, wallet });
+          return;
+        }
 
         localStorage.setItem("ghostframe_entry", JSON.stringify(payload));
         statusEl.className = "status ok";
         statusLeft.textContent = "STATUS: LOGGED";
         statusRight.textContent = "SHEET SYNCED";
+        openSignalModal({ duplicate: false, handle, wallet });
         form.reset();
       } catch (err) {
         statusEl.className = "status err";
