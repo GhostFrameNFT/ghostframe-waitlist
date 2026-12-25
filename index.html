@@ -3,32 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GhostFrame — Channel 00 Waitlist</title>
+  <title>GhostFrame — Broadcast Receiver</title>
   <style>
     :root {
-      --bg: #07090b;
-      --panel: #0d1115;
-      --ink: #e5ecee;
-      --muted: #8a999f;
-      --accent: #6ce5ff;
-      --border: rgba(229, 236, 238, 0.14);
+      --bg: #050708;
+      --panel: #0b0f12;
+      --card: #090d10;
+      --ink: #dce7ea;
+      --muted: #6c7c82;
+      --teal: #35b8c8;
+      --teal-glow: rgba(53, 184, 200, 0.28);
+      --border: rgba(220, 231, 234, 0.11);
       --err: #ff6b6b;
       --ok: #6cf0b5;
     }
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at 50% 10%, #121a20 0%, var(--bg) 70%);
+      padding: 0;
+      background: var(--bg);
       color: var(--ink);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      position: relative;
       overflow-x: hidden;
     }
 
@@ -37,197 +34,403 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
+      z-index: 20;
       background: repeating-linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.03) 0px,
-        rgba(255, 255, 255, 0.03) 1px,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
         transparent 2px,
         transparent 4px
       );
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 19;
+      background: radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.72) 100%);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 56px 20px 44px;
+      position: relative;
       z-index: 2;
     }
 
-    .frame {
-      width: 100%;
-      max-width: 540px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 28px;
-      position: relative;
-      z-index: 3;
-      box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 34px;
     }
 
-    .tag {
+    .receiver {
       font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      letter-spacing: 0.26em;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 18px;
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(28px, 6vw, 40px);
-      letter-spacing: 0.12em;
-      text-shadow: -2px 0 rgba(108, 229, 255, 0.35), 2px 0 rgba(255, 107, 107, 0.25);
+    .logo {
+      margin: 0 auto 18px;
+      font-size: clamp(32px, 8vw, 52px);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      line-height: 1.05;
+      color: #eef6f8;
+      text-shadow:
+        0 0 18px rgba(53, 184, 200, 0.22),
+        -2px 0 rgba(53, 184, 200, 0.35),
+        2px 0 rgba(255, 107, 107, 0.2);
+      filter: contrast(1.25);
     }
 
     .sub {
-      margin: 0 0 22px;
-      color: var(--muted);
+      margin: 0 auto;
+      max-width: 380px;
       font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .follow-box {
-      border: 1px dashed var(--border);
-      padding: 14px;
-      margin-bottom: 18px;
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .follow-btn {
-      display: inline-block;
-      text-decoration: none;
-      color: var(--bg);
-      background: var(--accent);
-      padding: 10px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
-    }
-
-    .check-row {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      font-size: 12px;
+      line-height: 1.75;
       color: var(--muted);
-      cursor: pointer;
     }
 
-    .check-row input {
-      margin-top: 2px;
-      accent-color: var(--accent);
+    /* Waitlist EXE Card */
+    .exe-card {
+      background: linear-gradient(180deg, rgba(16, 22, 27, 0.92), rgba(8, 12, 15, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      margin-bottom: 42px;
     }
 
-    label {
+    .exe-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+    }
+
+    .exe-title { color: var(--muted); }
+    .exe-open { color: var(--teal); font-weight: 700; }
+
+    .field { margin-bottom: 16px; }
+
+    .field label {
       display: block;
       font-size: 11px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.18em;
       color: var(--muted);
-      text-transform: uppercase;
-      margin: 14px 0 6px;
+      margin-bottom: 8px;
     }
 
-    input[type="text"] {
+    .field input {
       width: 100%;
-      background: #07090b;
+      background: #06090c;
       border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 14px;
       color: var(--ink);
-      padding: 12px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
       outline: none;
     }
 
-    input[type="text"]:focus {
-      border-color: var(--accent);
+    .field input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal-glow);
     }
 
-    button[type="submit"] {
-      width: 100%;
-      margin-top: 18px;
-      padding: 13px;
-      background: var(--ink);
-      color: var(--bg);
-      border: none;
-      font-family: inherit;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .follow-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 8px 0 16px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .follow-line a {
+      color: var(--teal);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+
+    .follow-line a:hover { text-decoration: underline; }
+
+    .follow-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       cursor: pointer;
     }
 
-    button[type="submit"]:disabled {
-      opacity: 0.55;
+    .follow-check input { accent-color: var(--teal); }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid rgba(110, 232, 246, 0.45);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #061418;
+      cursor: pointer;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.14) 0px,
+          rgba(255, 255, 255, 0.14) 1px,
+          transparent 2px,
+          transparent 4px
+        ),
+        linear-gradient(180deg, #43cad9 0%, #1c7c8a 100%);
+      box-shadow: 0 0 26px var(--teal-glow);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
       cursor: not-allowed;
     }
 
     .status {
       margin-top: 14px;
-      font-size: 12px;
-      line-height: 1.5;
-      min-height: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: #4f5e64;
+      text-transform: uppercase;
     }
 
-    .status.err { color: var(--err); }
     .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
 
-    .foot {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+    /* Signal Archive */
+    .archive-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .archive-sub {
+      text-align: right;
+      line-height: 1.6;
+      color: #4f5e64;
+    }
+
+    .frame-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .frame-top {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
+      letter-spacing: 0.18em;
       color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .rec { color: var(--teal); }
+    .rec::after { content: " •"; }
+
+    .art-box {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .eyes {
+      width: 96px;
+      height: 96px;
+      border: 1px solid rgba(53, 184, 200, 0.28);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle, rgba(53, 184, 200, 0.08), transparent 70%);
+    }
+
+    .eyes span {
+      width: 24px;
+      height: 12px;
+      background: #48c9d8;
+      box-shadow: 0 0 14px rgba(72, 201, 216, 0.45);
+    }
+
+    .static-bars {
+      width: 148px;
+      height: 96px;
+      border: 1px solid rgba(220, 231, 234, 0.12);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+    }
+
+    .static-bars i {
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(72, 201, 216, 0.55), rgba(220, 231, 234, 0.15));
+    }
+
+    .ring-00 {
+      width: 112px;
+      height: 112px;
+      border: 1px dashed rgba(53, 184, 200, 0.35);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      color: #48c9d8;
+      text-shadow: 0 0 14px rgba(72, 201, 216, 0.35);
+    }
+
+    .frame-caption {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .foot-sub {
+      font-size: 10px;
+      color: #4f5e64;
     }
   </style>
 </head>
 <body>
-  <main class="frame">
-    <div class="tag">Channel 00 // Signal Detected</div>
-    <h1>GHOSTFRAME</h1>
-    <p class="sub">
-      Dithered ghosts caught between frames. Follow on X and drop your handle + wallet to log an early waitlist signal.
-    </p>
+  <div class="wrap">
+    <header class="hero">
+      <div class="receiver">[ BROADCAST RECEIVER<br />ACTIVE ]</div>
+      <h1 class="logo">GHOSTFRAME</h1>
+      <p class="sub">Explore the unmapped frames. Dithered ghosts caught between broadcasts.</p>
+    </header>
 
-    <form id="waitlistForm" novalidate>
-      <div class="follow-box">
-        <a
-          class="follow-btn"
-          href="https://x.com/ghostframenft"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          1. Follow @ghostframenft on X
-        </a>
-        <label class="check-row">
-          <input type="checkbox" id="followed" required />
-          <span>I confirm I have followed @ghostframenft on X.</span>
-        </label>
+    <section class="exe-card">
+      <div class="exe-top">
+        <span class="exe-title">&gt; WAITLIST_ACCESS.EXE</span>
+        <span class="exe-open">OPEN</span>
       </div>
 
-      <label for="xUsername">X Username</label>
-      <input
-        id="xUsername"
-        type="text"
-        placeholder="@yourhandle"
-        autocomplete="off"
-        required
-      />
+      <form id="waitlistForm" novalidate>
+        <div class="field">
+          <label for="xHandle">X (TWITTER) HANDLE</label>
+          <input id="xHandle" type="text" placeholder="@yourhandle" autocomplete="off" />
+        </div>
 
-      <label for="wallet">Wallet Address</label>
-      <input
-        id="wallet"
-        type="text"
-        placeholder="0x..."
-        autocomplete="off"
-        required
-      />
+        <div class="field">
+          <label for="contact">WALLET ADDRESS OR EMAIL</label>
+          <input id="contact" type="text" placeholder="0x... or email@domain.com" autocomplete="off" />
+        </div>
 
-      <button type="submit" id="submitBtn">Join Waitlist</button>
-      <div class="status" id="status" role="status"></div>
-    </form>
+        <div class="follow-line">
+          <a href="https://x.com/ghostframenft" target="_blank" rel="noopener noreferrer">Follow @ghostframenft on X</a>
+          <label class="follow-check">
+            <input type="checkbox" id="followed" />
+            <span>Followed</span>
+          </label>
+        </div>
 
-    <div class="foot">
-      <span>Robinhood · OpenSea</span>
-      <span>No seed phrases ever</span>
-    </div>
-  </main>
+        <button class="submit-btn" type="submit" id="submitBtn">JOIN WAITLIST</button>
+
+        <div class="status" id="status">
+          <span id="statusLeft">STATUS: ENCRYPTED</span>
+          <span id="statusRight">LOGGED LOCALLY</span>
+        </div>
+      </form>
+    </section>
+
+    <section aria-label="Signal Archive">
+      <div class="archive-head">
+        <span>// SIGNAL ARCHIVE<br />PREVIEW</span>
+        <span class="archive-sub">LO-FI · 2D ·<br />ANALOG</span>
+      </div>
+
+      <article class="frame-card">
+        <div class="frame-top">
+          <span>CH-00</span>
+          <span class="rec">REC</span>
+        </div>
+        <div class="art-box">
+          <div class="eyes"><span></span><span></span></div>
+        </div>
+        <div class="frame-caption">FRAME 001 - CLASSIFIED</div>
+      </article>
+
+      <article class="frame-card">
+        <div class="frame-top">
+          <span>CH-00</span>
+          <span>NOISE</span>
+        </div>
+        <div class="art-box">
+          <div class="static-bars"><i></i><i></i><i></i></div>
+        </div>
+        <div class="frame-caption">FRAME 002 - STATIC</div>
+      </article>
+
+      <article class="frame-card">
+        <div class="frame-top">
+          <span>CH-00</span>
+          <span>???</span>
+        </div>
+        <div class="art-box">
+          <div class="ring-00">00</div>
+        </div>
+        <div class="frame-caption">FRAME 003 - UNMAPPED</div>
+      </article>
+    </section>
+
+    <footer>
+      <div>@ghostframenft</div>
+      <div class="foot-sub">COMING SOON · OPENSEA</div>
+    </footer>
+  </div>
 
   <script>
     const SCRIPT_URL =
@@ -236,71 +439,74 @@
     const form = document.getElementById("waitlistForm");
     const submitBtn = document.getElementById("submitBtn");
     const statusEl = document.getElementById("status");
+    const statusLeft = document.getElementById("statusLeft");
+    const statusRight = document.getElementById("statusRight");
 
     function normalizeHandle(raw) {
       const cleaned = raw.trim().replace(/^@+/, "");
       return cleaned ? "@" + cleaned : "";
     }
 
-    function isValidWallet(addr) {
-      return /^0x[a-fA-F0-9]{40}$/.test(addr.trim());
-    }
-
-    function makeTicket() {
-      const n = Math.floor(1000 + Math.random() * 9000);
-      return "FRAME #" + n;
+    function isValidContact(val) {
+      const v = val.trim();
+      const isWallet = /^0x[a-fA-F0-9]{40}$/.test(v);
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      return isWallet || isEmail;
     }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       statusEl.className = "status";
-      statusEl.textContent = "";
 
+      const handle = normalizeHandle(document.getElementById("xHandle").value);
+      const contact = document.getElementById("contact").value.trim();
       const followed = document.getElementById("followed").checked;
-      const xUsername = normalizeHandle(document.getElementById("xUsername").value);
-      const wallet = document.getElementById("wallet").value.trim();
 
-      if (!followed) {
+      if (!/^[A-Za-z0-9_]{1,15}$/.test(handle.slice(1))) {
         statusEl.className = "status err";
-        statusEl.textContent = "Pehle @ghostframenft follow confirm karein.";
+        statusLeft.textContent = "ERR: INVALID HANDLE";
+        statusRight.textContent = "CHECK @USER";
         return;
       }
-      if (!/^[A-Za-z0-9_]{1,15}$/.test(xUsername.slice(1))) {
+
+      if (!isValidContact(contact)) {
         statusEl.className = "status err";
-        statusEl.textContent = "Valid X username daalein (e.g. @ghostframenft).";
-        return;
-      }
-      if (!isValidWallet(wallet)) {
-        statusEl.className = "status err";
-        statusEl.textContent = "Valid 0x wallet address daalein.";
+        statusLeft.textContent = "ERR: INVALID INPUT";
+        statusRight.textContent = "0x... OR EMAIL";
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Transmitting...";
+      submitBtn.textContent = "TRANSMITTING...";
 
-      const payload = { xUsername, wallet, followed };
+      const isWallet = /^0x[a-fA-F0-9]{40}$/.test(contact);
+      const payload = {
+        xUsername: handle,
+        wallet: isWallet ? contact : "",
+        email: !isWallet ? contact : "",
+        followed
+      };
 
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
+          body: JSON.stringify(payload)
         });
 
-        const ticket = makeTicket();
-        localStorage.setItem("ghostframe_ticket", JSON.stringify({ ...payload, ticket }));
-
+        localStorage.setItem("ghostframe_entry", JSON.stringify(payload));
         statusEl.className = "status ok";
-        statusEl.textContent = `Logged — ${ticket}. Sheet mein entry verify kar lein.`;
+        statusLeft.textContent = "STATUS: LOGGED";
+        statusRight.textContent = "SHEET SYNCED";
         form.reset();
       } catch (err) {
         statusEl.className = "status err";
-        statusEl.textContent = "Transmission failed. Thori der baad dobara try karein.";
+        statusLeft.textContent = "STATUS: FAILED";
+        statusRight.textContent = "RETRY";
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Join Waitlist";
+        submitBtn.textContent = "JOIN WAITLIST";
       }
     });
   </script>
